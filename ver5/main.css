@@ -83,7 +83,7 @@ body {
 }
 
 [state='deck'] [state='shuffle-back'] {
-  animation: forwards shuffle-back 0.4s;
+  animation: forwards shuffle-back 0.5s;
 }
 
 @keyframes shuffle-back {
@@ -93,7 +93,7 @@ body {
     z-index: 999;
   }
   50% {
-    translate: calc(var(--prev-ml) + 100px) calc(var(--prev-mt) - 500px);
+    translate: calc(var(--prev-ml) + 200px) calc(var(--prev-mt) - 500px);
     z-index: var(--z);
   }
   100% {
@@ -104,7 +104,7 @@ body {
 }
 
 [state='deck'] [state='shuffle-front'] {
-  animation: forwards shuffle-front 0.4s;
+  animation: forwards shuffle-front 0.5s;
 }
 
 @keyframes shuffle-front {
@@ -114,7 +114,7 @@ body {
     z-index: var(--z);
   }
   40% {
-    translate: calc(var(--prev-ml) - 200px) calc(var(--prev-mt) - 600px);
+    translate: calc(var(--prev-ml) - 250px) calc(var(--prev-mt) - 400px);
     z-index: var(--z);
   }
   100% {

@@ -93,6 +93,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   wrapper.addEventListener('pointerleave', () => {
     settings.resetPointers()
+    // settings.isSwipeLocked = false
   })
 
   document.querySelectorAll('button').forEach(b => {
@@ -135,19 +136,21 @@ window.addEventListener('DOMContentLoaded', () => {
           ? this.handleInteraction(e)
           : this.el.classList.add('tilt')
       })
-      this.el.addEventListener('pointerleave', () => {
+      this.el.addEventListener('pointerleave', e => {
         if (!settings.isDeckLocked) {
           this.handleSwipe()
           this.clearProperties()
         }
       })
       this.el.addEventListener('click', () => {
+        settings.pointerdown = null
         if (!settings.isDeckLocked && this !== settings.lastCard) {
           this.el.classList.remove('tilt')
           settings.shuffleBack(this)
         } else {
           this.el.classList.toggle('selected')
         }
+        // settings.isSwipeLocked = true
       })
     }
     handleSwipe() {
@@ -162,7 +165,7 @@ window.addEventListener('DOMContentLoaded', () => {
         down > move ? settings.shuffleBack() : settings.shuffleFront()
         settings.isSwipeLocked = true
         settings.resetPointers()
-        setTimeout(() => (settings.isSwipeLocked = false), 500)
+        setTimeout(() => (settings.isSwipeLocked = false), 400)
       }
     }
     get i() {
