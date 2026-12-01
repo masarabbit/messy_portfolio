@@ -149,8 +149,8 @@ window.addEventListener('DOMContentLoaded', () => {
           settings.shuffleBack(this)
         } else {
           this.el.classList.toggle('selected')
+          this.el.classList.remove('tilt')
         }
-        // settings.isSwipeLocked = true
       })
     }
     handleSwipe() {
@@ -227,6 +227,7 @@ window.addEventListener('DOMContentLoaded', () => {
         scale: 'scale(1)',
       })
       this.el.classList.remove('tilt')
+      // this.el.classList.remove('selected')
     }
     setProperties(properties) {
       Object.keys(properties).forEach(p => {
