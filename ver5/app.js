@@ -5,6 +5,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
   const indicator = document.querySelector('.indicator')
 
+  // TODO maybe easier to just add display capability where you just create a clone and swap with it
+
   const kebabToCamelCase = str => {
     return str
       .split('-')
