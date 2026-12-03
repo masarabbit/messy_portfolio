@@ -6,6 +6,10 @@
   --bg: #2606de;
 }
 
+:root {
+  interpolate-size: allow-keywords;
+}
+
 body {
   /* background-color: #de5106; */
   background-color: var(--bg);
@@ -19,12 +23,30 @@ body {
 
 .wrapper {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100vh;
   overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.wrapper:has(.img-display:empty) {
+  pointer-events: none;
+}
+
+.img-display {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .card-wrapper {
@@ -38,8 +60,6 @@ body {
 }
 
 .card {
-  transform: rotateX(var(--x)) rotateY(var(--y)) var(--scale);
-  border-radius: calc(var(--n) * 2);
   width: 200px;
   height: 280px;
   transition: 0.2s;
@@ -50,10 +70,90 @@ body {
   overflow: hidden;
 }
 
+.img-display > .card {
+  animation: display-card forwards 0.2s;
+}
+
+@keyframes display-card {
+  0% {
+    width: 200px;
+    height: 280px;
+    opacity: 0;
+  }
+  100% {
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+  }
+}
+
+.card img.remove {
+  animation: hide-card forwards 0.2s;
+}
+
+@keyframes hide-card {
+  0% {
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+  }
+  80% {
+    opacity: 0;
+  }
+  100% {
+    width: 200px;
+    height: 280px;
+    opacity: 0;
+  }
+}
+
+.card-wrapper .card {
+  transform: rotateX(var(--x)) rotateY(var(--y)) var(--scale);
+  border-radius: calc(var(--n) * 2);
+}
+
 .card img {
   height: 300px;
   aspect-ratio: var(--ratio);
   pointer-events: none;
+}
+
+@keyframes display-img {
+  0% {
+    max-width: 100%;
+    max-height: 100%;
+    height: 300px;
+  }
+  100% {
+    max-width: calc(100vw - 40px);
+    max-height: calc(100dvh - 40px);
+    height: auto;
+  }
+}
+
+.img-display img {
+  animation: forwards display-img 0.2s;
+  transform-origin: center;
+  border-radius: calc(var(--n) * 2);
+  aspect-ratio: var(--ratio);
+  width: auto;
+}
+
+img-display img.remove {
+  animation: forwards hide-img 0.2s;
+}
+
+@keyframes hide-img {
+  0% {
+    max-width: calc(100vw - 40px);
+    max-height: calc(100dvh - 40px);
+    height: auto;
+  }
+  100% {
+    max-width: 100%;
+    max-height: 100%;
+    height: 300px;
+  }
 }
 
 .card-wrapper.tilt {
@@ -64,10 +164,11 @@ body {
 
 .nav {
   display: flex;
-  width: 400px;
+  width: 100%;
   justify-content: space-between;
   font-size: 3rem;
-  z-index: 9999;
+  z-index: 999;
+  padding: 0 8px;
   pointer-events: none;
 }
 

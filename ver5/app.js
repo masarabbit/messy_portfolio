@@ -1,9 +1,19 @@
 window.addEventListener('DOMContentLoaded', () => {
-  const wrapper = document.querySelector('.wrapper')
+  const wrappers = document.querySelectorAll('.wrapper')
   const randomN = n => Math.floor(Math.random() * n)
   const randomAngle = n => Math.floor(Math.random() * (n || 360)) + 'deg'
 
   const indicator = document.querySelector('.indicator')
+  const imgDisplay = document.querySelector('.img-display')
+
+  imgDisplay.addEventListener('click', () => {
+    if (imgDisplay.innerHTML) {
+      imgDisplay.querySelector('img').classList.add('remove')
+      setTimeout(() => {
+        imgDisplay.innerHTML = ''
+      }, 200)
+    }
+  })
 
   // TODO maybe easier to just add display capability where you just create a clone and swap with it
 
@@ -83,17 +93,17 @@ window.addEventListener('DOMContentLoaded', () => {
     })
   })
 
-  wrapper.addEventListener('pointerdown', e => {
+  wrappers[1].addEventListener('pointerdown', e => {
     settings.pointerdown = e.pageX
     indicator.innerHTML = `pd ${settings.pointerdown} | ${settings.pointermove}`
   })
 
-  wrapper.addEventListener('pointermove', e => {
+  wrappers[1].addEventListener('pointermove', e => {
     if (settings.pointerdown) settings.pointermove = e.pageX
     indicator.innerHTML = `pm ${settings.pointerdown} | ${settings.pointermove}`
   })
 
-  wrapper.addEventListener('pointerleave', () => {
+  wrappers[1].addEventListener('pointerleave', () => {
     settings.resetPointers()
     // settings.isSwipeLocked = false
   })
@@ -101,7 +111,7 @@ window.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('button').forEach(b => {
     b.addEventListener('click', () => {
       settings.wrapperState = b.dataset.state
-      wrapper.setAttribute('state', settings.wrapperState)
+      wrappers[1].setAttribute('state', settings.wrapperState)
       settings.cards.forEach(card => {
         card.el.classList.remove('selected')
         card.setOffset()
@@ -123,7 +133,7 @@ window.addEventListener('DOMContentLoaded', () => {
         className: 'card-wrapper',
         innerHTML: `<div class="card">${image}</div>`,
       })
-      wrapper.appendChild(this.el)
+      wrappers[1].appendChild(this.el)
       this.card = this.el.querySelector('.card')
 
       const { width, height } = this.el.getBoundingClientRect()
@@ -151,8 +161,8 @@ window.addEventListener('DOMContentLoaded', () => {
           settings.shuffleBack(this)
         } else {
           this.el.classList.toggle('selected')
+          imgDisplay.innerHTML = `<div class="card"><img style="--ratio: ${w} / ${h};" src="../assets/${img}"/></div>`
         }
-        // settings.isSwipeLocked = true
       })
     }
     handleSwipe() {
@@ -189,12 +199,12 @@ window.addEventListener('DOMContentLoaded', () => {
       // TODO this should probably consider evening this out
       this.setProperties({
         'scatter-x':
-          randomN(wrapper.clientWidth) -
-          randomN(wrapper.clientWidth) / 2 +
+          randomN(wrappers[1].clientWidth) -
+          randomN(wrappers[1].clientWidth) / 2 +
           'px',
         'scatter-y':
-          randomN(wrapper.clientHeight) -
-          randomN(wrapper.clientHeight) / 2 +
+          randomN(wrappers[1].clientHeight) -
+          randomN(wrappers[1].clientHeight) / 2 +
           'px',
         'scatter-angle-x': randomAngle(60),
         'scatter-angle-y': randomAngle(60),
